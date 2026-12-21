@@ -16,23 +16,20 @@ export function ServiceDetailCTA({ service }: ServiceDetailCTAProps) {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center" data-aos="fade-up">
           <h2 className="text-3xl font-medium tracking-[-0.03em] text-foreground sm:text-4xl">
-            Discuss Your {service.title} Needs
+            Questions about {service.title.toLowerCase()}?
           </h2>
-          <p className="mt-6 text-lg leading-8 text-muted-foreground">
-            Use a confirmed channel to request a focused planning conversation.
-          </p>
         </div>
 
         <div className="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-6 lg:mx-0 lg:max-w-none lg:grid-cols-3 lg:gap-8">
           <Card className="transition-transform duration-500 hover:-translate-y-1 hover:shadow-lg" data-aos="fade-up">
             <CardContent className="p-6 text-center">
               <WhatsAppIcon className="mx-auto h-8 w-8 text-[#25D366] mb-4" />
-              <h3 className="text-lg font-semibold text-foreground mb-2">Chat on WhatsApp</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-2">Make an appointment</h3>
               <p className="text-sm text-muted-foreground mb-4">
-                Ask us anything about {service.title.toLowerCase()} — no obligation.
+                Choose a time to discuss {service.title.toLowerCase()}.
               </p>
-              <Button asChild className="w-full rounded-full">
-                <Link href="/consultation">Start the WhatsApp flow</Link>
+              <Button asChild className="h-auto min-h-11 w-full whitespace-normal rounded-full">
+                <Link href="/consultation#request">Request a consultation</Link>
               </Button>
             </CardContent>
           </Card>
@@ -40,11 +37,11 @@ export function ServiceDetailCTA({ service }: ServiceDetailCTAProps) {
           <Card className="transition-transform duration-500 hover:-translate-y-1 hover:shadow-lg" data-aos="fade-up" data-aos-delay="80">
             <CardContent className="p-6 text-center">
               <Phone className="mx-auto h-8 w-8 text-accent mb-4" />
-              <h3 className="text-lg font-semibold text-foreground mb-2">Speak to an Advisor</h3>
+              <h3 className="text-lg font-semibold text-foreground mb-2">Speak to an adviser</h3>
               <p className="text-sm text-muted-foreground mb-4">
-                Call the confirmed Imvelo Wealth phone line during business hours.
+                Monday to Friday, 09:00 to 17:00.
               </p>
-              <Button variant="outline" asChild className="w-full bg-transparent">
+              <Button variant="outline" asChild className="h-auto min-h-11 w-full whitespace-normal bg-transparent [overflow-wrap:anywhere]">
                 <Link href="tel:+27101095097">010 109 5097</Link>
               </Button>
             </CardContent>
@@ -55,9 +52,9 @@ export function ServiceDetailCTA({ service }: ServiceDetailCTAProps) {
               <Mail className="mx-auto h-8 w-8 text-accent mb-4" />
               <h3 className="text-lg font-semibold text-foreground mb-2">Email Imvelo Wealth</h3>
               <p className="text-sm text-muted-foreground mb-4">
-                Send a direct message to the confirmed info inbox.
+                Write to our Johannesburg office.
               </p>
-              <Button variant="outline" asChild className="w-full bg-transparent">
+              <Button variant="outline" asChild className="h-auto min-h-11 w-full whitespace-normal bg-transparent [overflow-wrap:anywhere]">
                 <a href="mailto:info@imvelowealth.co.za">info@imvelowealth.co.za</a>
               </Button>
             </CardContent>

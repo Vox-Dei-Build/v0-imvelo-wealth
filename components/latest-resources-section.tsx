@@ -25,13 +25,12 @@ const resources = [
 
 export function LatestResourcesSection() {
   return (
-    <section className="bg-[#EAF4F6] py-24 sm:py-32" data-aos="fade-up">
+    <section className="[overflow-wrap:anywhere] bg-[#EAF4F6] py-24 sm:py-32" data-aos="fade-up">
       <div className="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
         <div className="mb-14 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="section-kicker text-[#307283]">Ideas for clearer decisions</p>
-            <h2 className="mt-6 text-4xl font-medium tracking-[-0.035em] text-[#005166] sm:text-5xl">
-              Money, explained like a human.
+            <h2 className="text-4xl font-medium tracking-[-0.035em] text-[#005166] sm:text-5xl">
+              Financial planning guides
             </h2>
           </div>
           <Link href="/resources" className="inline-flex items-center gap-2 border-b border-[#005166]/35 pb-2 text-sm font-bold text-[#005166]">
@@ -59,7 +58,7 @@ export function LatestResourcesSection() {
                   {resource.title}
                 </h3>
                 <span className="mt-8 inline-flex items-center gap-2 text-sm font-bold text-[#455E65] transition-colors group-hover:text-[#307283]">
-                  Read in plain language
+                  Read guide
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </span>
               </div>

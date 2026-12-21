@@ -14,7 +14,7 @@ const navigation = {
   company: [
     { name: "About Us", href: "/about" },
     { name: "Contact", href: "/contact" },
-    { name: "Start on WhatsApp", href: "/consultation" },
+    { name: "Request a consultation", href: "/consultation#request" },
   ],
   resources: [
     { name: "All Resources", href: "/resources" },

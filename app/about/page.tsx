@@ -3,20 +3,20 @@ import { Footer } from "@/components/footer"
 import { AboutHero } from "@/components/about-hero"
 import { AboutStory } from "@/components/about-story"
 import { TeamSection } from "@/components/team-section"
-import { AboutCTA } from "@/components/about-cta"
+import { CTASection } from "@/components/cta-section"
 import { metadataForPath } from "@/lib/seo"
 
 export const metadata = metadataForPath("/about")
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen overflow-x-clip bg-background">
       <Navigation variant="overlay" />
       <main>
         <AboutHero />
         <TeamSection />
         <AboutStory />
-        <AboutCTA />
+        <CTASection />
       </main>
       <Footer />
     </div>

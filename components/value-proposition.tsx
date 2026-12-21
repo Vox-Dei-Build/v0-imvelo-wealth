@@ -3,35 +3,34 @@ import { FileText, ShieldCheck, Users } from "lucide-react"
 
 const features = [
   {
-    name: "People before products",
-    description: "We understand the life, family, and business behind the numbers before discussing a solution.",
+    name: "Your family",
+    description: "Work out how to cover school fees or support a parent while saving for your own retirement.",
     icon: Users,
   },
   {
-    name: "Advice you can trust",
-    description: "Imvelo Wealth Solutions is an FSCA-licensed Financial Services Provider — FSP 49944.",
+    name: "Your income",
+    description: "See how a break from work or a change in earnings could affect your monthly budget.",
     icon: ShieldCheck,
   },
   {
-    name: "Clarity at every step",
-    description: "Plain language, visible governance, and a plan you can understand well enough to act on.",
+    name: "Your estate",
+    description: "Check that your will and beneficiary nominations reflect who you want to provide for.",
     icon: FileText,
   },
 ]
 
 export function ValueProposition() {
   return (
-    <section className="overflow-hidden bg-[#EAF4F6] py-24 sm:py-32">
+    <section className="[overflow-wrap:anywhere] overflow-hidden bg-[#EAF4F6] py-24 sm:py-32">
       <div className="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
         <div className="grid items-center gap-14 lg:grid-cols-[0.86fr_1.14fr] lg:gap-24">
           <div data-aos="fade-up">
-            <p className="section-kicker text-[#307283]">Why Imvelo</p>
-            <h2 className="mt-6 max-w-xl text-4xl font-medium leading-[1.1] tracking-[-0.035em] text-[#005166] sm:text-5xl">
-              Wealth is not a number. It is what the number makes possible.
+            <h2 className="max-w-xl text-4xl font-medium leading-[1.1] tracking-[-0.035em] text-[#005166] sm:text-5xl">
+              When could you afford to retire?
             </h2>
             <p className="mt-8 max-w-xl text-base leading-8 text-[#455E65] sm:text-lg">
-              Good planning should give you more than a portfolio. It should give you the freedom to make decisions,
-              protect the people who depend on you, and move into the next chapter with confidence.
+              We look at what you spend each month, what you’ve saved and who relies on your income.
+              Then we can show you what retiring a few years earlier or later could mean for your family.
             </p>
           </div>
 
@@ -44,12 +43,6 @@ export function ValueProposition() {
                 sizes="(max-width: 1024px) 100vw, 760px"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#064654]/65 via-transparent to-transparent" aria-hidden="true" />
-              <figcaption className="absolute bottom-0 left-0 max-w-lg p-7 text-white sm:p-10">
-                <p className="text-2xl font-medium leading-snug tracking-[-0.025em] sm:text-3xl">
-                  “A plan should help your family live well now—and remain strong later.”
-                </p>
-              </figcaption>
             </div>
           </figure>
         </div>

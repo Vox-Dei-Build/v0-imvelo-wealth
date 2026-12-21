@@ -1,95 +1,113 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import { Pause, Play } from "lucide-react"
 
+type DataConnection = EventTarget & { saveData?: boolean }
+
 interface HeroFilmProps {
+  id: string
   videoSrc: string
+  mobileSrc?: string
   poster: string
-  mediaPosition: string
 }
 
-export function HeroFilm({ videoSrc, poster, mediaPosition }: HeroFilmProps) {
+export function HeroFilm({ id, videoSrc, mobileSrc, poster }: HeroFilmProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
-  const [isPlaying, setIsPlaying] = useState(false)
+  const wantsPlayback = useRef(false)
+  const [playing, setPlaying] = useState(false)
+  const [hasFrame, setHasFrame] = useState(false)
+
+  const play = useCallback(() => {
+    const video = videoRef.current
+    if (!video) return
+    wantsPlayback.current = true
+    video.muted = true
+    if (!video.getAttribute("src")) {
+      video.src = mobileSrc && window.matchMedia("(max-width: 767px)").matches ? mobileSrc : videoSrc
+      video.load()
+    } else if (video.error) {
+      video.load()
+    }
+    void video.play().catch(() => setPlaying(false))
+  }, [mobileSrc, videoSrc])
 
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const connection = (navigator as Navigator & { connection?: DataConnection }).connection
 
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)")
-
-    const syncPlayback = () => {
-      if (motionPreference.matches) {
+    const applyPreferences = () => {
+      if (motion.matches || connection?.saveData) {
+        wantsPlayback.current = false
         video.pause()
-        return
+        video.removeAttribute("src")
+        video.load()
+        setHasFrame(false)
       }
-
-      void video
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false))
+    }
+    const handleVisibility = () => {
+      if (document.hidden) video.pause()
+      else if (wantsPlayback.current) play()
     }
 
-    syncPlayback()
-    motionPreference.addEventListener("change", syncPlayback)
-
-    return () => motionPreference.removeEventListener("change", syncPlayback)
-  }, [videoSrc])
-
-  const togglePlayback = () => {
-    const video = videoRef.current
-    if (!video) return
-
-    if (video.paused) {
-      void video
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false))
-    } else {
+    applyPreferences()
+    if (!motion.matches && !connection?.saveData) {
+      wantsPlayback.current = true
+      if (!document.hidden) play()
+    }
+    motion.addEventListener("change", applyPreferences)
+    connection?.addEventListener("change", applyPreferences)
+    document.addEventListener("visibilitychange", handleVisibility)
+    return () => {
       video.pause()
+      motion.removeEventListener("change", applyPreferences)
+      connection?.removeEventListener("change", applyPreferences)
+      document.removeEventListener("visibilitychange", handleVisibility)
     }
-  }
+  }, [play])
 
   return (
     <>
-      <div className="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <Image
-          src={poster}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-          style={{ objectPosition: mediaPosition }}
-        />
-        <video
-          ref={videoRef}
-          className="hero-film absolute inset-0 h-full w-full object-cover"
-          style={{ objectPosition: mediaPosition }}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster={poster}
-          tabIndex={-1}
-          onPlay={() => setIsPlaying(true)}
-          onPause={() => setIsPlaying(false)}
-        >
-          <source src={videoSrc} type="video/mp4" />
-        </video>
-      </div>
-
+      <Image
+        src={poster}
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-[center_42%] xl:object-center"
+      />
+      <video
+        ref={videoRef}
+        id={id}
+        aria-hidden="true"
+        tabIndex={-1}
+        muted
+        loop
+        playsInline
+        preload="none"
+        poster={poster}
+        className={`absolute inset-0 h-full w-full object-cover object-[center_42%] xl:object-center ${hasFrame ? "opacity-100" : "opacity-0"}`}
+        onLoadedData={() => setHasFrame(true)}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onError={() => { setPlaying(false); setHasFrame(false) }}
+      />
       <button
         type="button"
-        onClick={togglePlayback}
-        className="absolute right-6 top-28 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-[#032A33]/45 text-white backdrop-blur-md transition-colors hover:bg-[#032A33]/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8FD3DD] sm:right-8 sm:top-32 lg:right-12"
-        aria-label={isPlaying ? "Pause background video" : "Play background video"}
-        title={isPlaying ? "Pause background video" : "Play background video"}
+        aria-controls={id}
+        aria-label={playing ? "Pause background video" : "Play background video"}
+        onClick={() => {
+          if (playing) {
+            wantsPlayback.current = false
+            videoRef.current?.pause()
+          } else play()
+        }}
+        className="absolute right-6 top-24 z-30 inline-flex h-11 w-11 items-center justify-center gap-2 rounded-full border border-white/30 bg-[#032A33]/65 text-xs font-semibold text-white backdrop-blur-md transition-colors hover:bg-[#032A33]/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:right-8 sm:top-32 lg:right-12 lg:bottom-10 lg:top-auto lg:border-white/50 lg:bg-[#032A33]/60 lg:hover:bg-[#032A33] motion-reduce:transition-none"
       >
-        {isPlaying ? <Pause className="h-4 w-4" fill="currentColor" /> : <Play className="ml-0.5 h-4 w-4" fill="currentColor" />}
+        {playing ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />}
       </button>
     </>
   )

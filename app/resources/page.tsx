@@ -10,7 +10,7 @@ export const metadata = metadataForPath("/resources")
 
 export default function ResourcesPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen overflow-x-clip bg-background">
       <Navigation variant="overlay" />
       <main>
         <ResourcesHero />

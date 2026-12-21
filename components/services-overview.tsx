@@ -11,19 +11,19 @@ const services = [
   },
   {
     title: "Estate Planning",
-    description: "Wills, liquidity and wealth transfer.",
+    description: "Wills, estate costs and inheritance.",
     icon: FileText,
     href: "/services/estate-planning",
   },
   {
     title: "Employee Benefits",
-    description: "Benefits people can understand and value.",
+    description: "Retirement benefits and group cover for employees.",
     icon: Users,
     href: "/services/employee-benefits",
   },
   {
     title: "Retirement Benefit Counselling",
-    description: "Clarity before an irreversible decision.",
+    description: "Your fund options when you change jobs or retire.",
     icon: RefreshCw,
     href: "/services/retirement-counselling",
   },
@@ -35,7 +35,7 @@ const services = [
   },
   {
     title: "Business Assurance",
-    description: "Protection for owners, partners and the enterprise.",
+    description: "Cover for the loss of a partner or key employee.",
     icon: Briefcase,
     href: "/services/business-assurance",
   },
@@ -43,13 +43,12 @@ const services = [
 
 export function ServicesOverview() {
   return (
-    <section className="bg-white py-24 sm:py-32">
+    <section className="[overflow-wrap:anywhere] bg-white py-24 sm:py-32">
       <div className="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between" data-aos="fade-up">
           <div className="max-w-3xl">
-            <p className="section-kicker text-[#307283]">What we do</p>
-            <h2 className="mt-6 text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-[#005166] sm:text-5xl">
-              Planning for life, work, family and what comes next.
+            <h2 className="text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-[#005166] sm:text-5xl">
+              Financial planning and wealth management
             </h2>
           </div>
           <Link
@@ -62,7 +61,7 @@ export function ServicesOverview() {
         </div>
 
         <div className="mt-14 grid overflow-hidden rounded-[2rem] border border-[#C8DDE1] bg-[#F7FAFB] lg:grid-cols-[0.82fr_1.18fr]" data-aos="fade-up" data-aos-delay="100">
-          <figure className="relative min-h-[31rem] overflow-hidden lg:min-h-full">
+          <figure className="relative aspect-video overflow-hidden lg:aspect-auto lg:min-h-full">
             <Image
               src="/imagery/services-retirement.jpg"
               alt="A couple enjoying everyday life together at home"
@@ -71,12 +70,6 @@ export function ServicesOverview() {
               quality={90}
               className="object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#032A33]/80 via-[#032A33]/5 to-transparent" aria-hidden="true" />
-            <figcaption className="absolute inset-x-0 bottom-0 p-8 text-white sm:p-10">
-              <p className="max-w-lg text-2xl font-medium leading-snug tracking-[-0.03em] sm:text-3xl">
-                One relationship. A plan that moves with your life.
-              </p>
-            </figcaption>
           </figure>
 
           <div className="grid sm:grid-cols-2">
@@ -84,7 +77,7 @@ export function ServicesOverview() {
               <Link
                 key={service.title}
                 href={service.href}
-                className={`group flex min-h-[13rem] flex-col justify-between border-[#C8DDE1] bg-white p-7 transition-colors hover:bg-[#EAF4F6] sm:p-8 ${
+                className={`group flex min-h-[10rem] flex-col justify-between border-[#C8DDE1] bg-white p-7 transition-colors hover:bg-[#EAF4F6] sm:p-8 ${
                   index % 2 === 0 ? "sm:border-r" : ""
                 } ${index < 4 ? "border-b" : ""}`}
               >
@@ -92,7 +85,7 @@ export function ServicesOverview() {
                   <service.icon className="h-5 w-5 text-[#307283]" strokeWidth={1.6} aria-hidden="true" />
                   <ArrowUpRight className="h-4 w-4 text-[#307283] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                 </div>
-                <div className="mt-8">
+                <div className="mt-5">
                   <h3 className="text-xl font-semibold tracking-[-0.025em] text-[#005166]">{service.title}</h3>
                   <p className="mt-2 text-sm leading-6 text-[#536A70]">{service.description}</p>
                 </div>

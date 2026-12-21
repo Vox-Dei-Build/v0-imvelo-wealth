@@ -3,26 +3,26 @@ import { Footer } from "@/components/footer"
 import { ContactHero } from "@/components/contact-hero"
 import { ContactForm } from "@/components/contact-form"
 import { ContactInfo } from "@/components/contact-info"
-import { ContactCTA } from "@/components/contact-cta"
+import { CTASection } from "@/components/cta-section"
 import { metadataForPath } from "@/lib/seo"
 
 export const metadata = metadataForPath("/contact")
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen overflow-x-clip bg-background">
       <Navigation variant="overlay" />
       <main>
         <ContactHero />
-        <div className="bg-[#EAF4F6] py-24 sm:py-32">
+        <div className="bg-[#EAF4F6] py-12 sm:py-16">
           <div className="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
-            <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
-              <ContactForm />
+            <div className="grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
               <ContactInfo />
+              <ContactForm />
             </div>
           </div>
         </div>
-        <ContactCTA />
+        <CTASection />
       </main>
       <Footer />
     </div>

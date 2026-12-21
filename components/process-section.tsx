@@ -1,39 +1,37 @@
 const steps = [
   {
     id: "01",
-    name: "Discover",
-    description: "Clarify the client’s position, obligations, goals, risk appetite, and planning priorities.",
+    name: "Your priorities",
+    description: "We ask about your income, commitments and the people who depend on you.",
   },
   {
     id: "02",
-    name: "Design",
-    description: "Build a structured plan that connects cash flow, investment, risk, retirement, estate, and business needs.",
+    name: "Your options",
+    description: "We compare ways to reach your goals and explain the costs and risks of each one.",
   },
   {
     id: "03",
-    name: "Implement",
-    description: "Coordinate the chosen actions, documentation, provider interactions, and advice records.",
+    name: "Putting the plan in place",
+    description: "You choose what to do. We help with the paperwork and follow up with providers.",
   },
   {
     id: "04",
-    name: "Review",
-    description: "Keep the plan current as legislation, markets, family circumstances, and business realities change.",
+    name: "Keeping it current",
+    description: "We review your plan with you as your work, family or business changes.",
   },
 ]
 
 export function ProcessSection() {
   return (
-    <section className="bg-[#005166] py-24 text-white sm:py-32">
+    <section className="[overflow-wrap:anywhere] bg-[#005166] py-14 text-white sm:py-20">
       <div className="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
         <div className="grid gap-14 lg:grid-cols-[0.78fr_1.42fr] lg:gap-24">
           <div data-aos="fade-up">
-            <p className="section-kicker text-[#8FD3DD]">How it feels to work with us</p>
-            <h2 className="mt-6 text-4xl font-medium leading-[1.1] tracking-[-0.035em] text-white sm:text-5xl">
-              Clarity, without the financial theatre.
+            <h2 className="text-4xl font-medium leading-[1.1] tracking-[-0.035em] text-white sm:text-5xl">
+              How we work with you
             </h2>
-            <p className="mt-7 max-w-lg text-base leading-8 text-white/62">
-              No jargon-filled presentation. No pressure to decide in the room. Just a considered process that helps
-              you understand where you are, what matters next, and why.
+            <p className="mt-7 max-w-lg text-base leading-8 text-white/85">
+              We agree on the work and what it will cost before we start.
             </p>
           </div>
 
@@ -42,7 +40,7 @@ export function ProcessSection() {
               <div key={step.name} className="border-t border-white/18 pt-6" data-aos="fade-up" data-aos-delay={index * 80}>
                 <div className="font-serif text-4xl text-[#8FD3DD]">{step.id}</div>
                 <h3 className="mt-7 text-2xl font-medium tracking-[-0.025em] text-white">{step.name}</h3>
-                <p className="mt-4 text-sm leading-7 text-white/58">{step.description}</p>
+                <p className="mt-4 text-sm leading-7 text-white/85">{step.description}</p>
               </div>
             ))}
           </div>

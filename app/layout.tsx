@@ -8,6 +8,7 @@ import { CookieConsent } from "@/components/cookie-consent"
 import { AOSProvider } from "@/components/aos-provider"
 import { JsonLd } from "@/components/seo-json-ld"
 import {
+  homeDescription,
   organizationJsonLd,
   siteConfig,
   sitewideRobots,
@@ -39,8 +40,7 @@ export const metadata: Metadata = {
     default: "Imvelo Wealth Solutions | Financial Planning & Wealth Management in South Africa",
     template: `%s | ${siteConfig.name}`,
   },
-  description:
-    "FSCA-licensed financial advisers helping South African families and business owners plan, protect, invest, and transfer wealth with clear, planning-led advice.",
+  description: homeDescription,
   keywords: siteConfig.defaultKeywords,
   applicationName: siteConfig.name,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
@@ -51,8 +51,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Imvelo Wealth Solutions | Financial Planning & Wealth Management in South Africa",
-    description:
-      "FSCA-licensed financial advisers helping South African families and business owners plan, protect, invest, and transfer wealth with clear, planning-led advice.",
+    description: homeDescription,
     url: siteConfig.url,
     siteName: siteConfig.name,
     locale: siteConfig.locale,
@@ -64,8 +63,7 @@ export const metadata: Metadata = {
     site: siteConfig.twitterHandle,
     creator: siteConfig.twitterHandle,
     title: "Imvelo Wealth Solutions | Financial Planning & Wealth Management in South Africa",
-    description:
-      "FSCA-licensed financial advisers helping South African families and business owners plan, protect, invest, and transfer wealth with clear, planning-led advice.",
+    description: homeDescription,
     images: [socialPreviewUrl],
   },
   robots: sitewideRobots(),
