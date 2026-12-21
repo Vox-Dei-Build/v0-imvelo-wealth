@@ -31,22 +31,18 @@ const timeWindows = ["Morning · 09:00–12:00", "Afternoon · 12:00–17:00", "
 
 const stepCopy = [
   {
-    kicker: "What brings you here?",
-    title: "What would you like help making clearer?",
-    description: "Choose the closest fit. It is completely fine if you are still figuring it out.",
+    title: "What would you like help with?",
+    description: "Choose a topic to start. You can review your request in WhatsApp before sending it.",
   },
   {
-    kicker: "A little context",
     title: "Where are you in life right now?",
     description: "This helps the right adviser understand the season and decisions around your question.",
   },
   {
-    kicker: "In your own words",
     title: "What is on your mind?",
     description: "Your first name is all we need. Add a note only if it would make the first reply more useful.",
   },
   {
-    kicker: "Ready when you are",
     title: "When would suit you best?",
     description: "Choose a preferred date and time window. The team will confirm the appointment with you on WhatsApp.",
   },
@@ -130,12 +126,12 @@ export function ConsultationForm() {
   const current = stepCopy[step]
 
   return (
-    <section className="overflow-hidden rounded-[2rem] bg-white shadow-[0_24px_80px_rgba(0,81,102,0.13)] ring-1 ring-[#CFDFE2]" data-aos="fade-right">
+    <section id="request" tabIndex={-1} className="scroll-mt-24 overflow-hidden rounded-[2rem] sm:scroll-mt-36 bg-white shadow-[0_24px_80px_rgba(0,81,102,0.13)] ring-1 ring-[#CFDFE2]" data-aos="fade-right">
       <div className="h-1.5 bg-[#D9E7EA]" aria-hidden="true">
         <div className="h-full bg-[#36859A] transition-all duration-500" style={{ width: `${progress}%` }} />
       </div>
 
-      <div className="p-7 sm:p-10 lg:p-12">
+      <div className="p-5 sm:p-8 lg:p-10">
         <div className="flex items-center justify-between">
           <p className="section-kicker text-[#307283]">Step {step + 1} of {stepCopy.length}</p>
           <div className="flex items-center gap-2 text-xs font-semibold text-[#536A70]">
@@ -144,13 +140,12 @@ export function ConsultationForm() {
           </div>
         </div>
 
-        <div key={`step-copy-${step}`} className="form-step-enter mt-8 min-h-[8.5rem]">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#536A70]">{current.kicker}</p>
+        <div key={`step-copy-${step}`} className="form-step-enter mt-5">
           <h2 className="mt-3 text-3xl font-medium leading-[1.15] tracking-[-0.035em] text-[#005166] sm:text-4xl">{current.title}</h2>
-          <p className="mt-4 max-w-2xl text-sm leading-7 text-[#536A70]">{current.description}</p>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-[#536A70]">{current.description}</p>
         </div>
 
-        <div key={`step-form-${step}`} className="form-step-enter mt-8 min-h-[18rem]">
+        <div key={`step-form-${step}`} className="form-step-enter mt-5">
           {step === 0 ? <ChoiceGrid options={topics} value={topic} onChange={setTopic} /> : null}
           {step === 1 ? <ChoiceGrid options={lifeStages} value={lifeStage} onChange={setLifeStage} /> : null}
           {step === 2 ? (
@@ -208,7 +203,7 @@ export function ConsultationForm() {
           ) : null}
         </div>
 
-        <div className="mt-9 flex flex-col-reverse gap-3 border-t border-[#D3E3E6] pt-7 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col-reverse gap-3 border-t border-[#D3E3E6] pt-7 sm:flex-row sm:items-center sm:justify-between">
           <Button
             type="button"
             variant="ghost"

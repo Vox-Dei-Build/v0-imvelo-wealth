@@ -49,7 +49,7 @@ export function ServicesOverview() {
           <div className="max-w-3xl">
             <p className="section-kicker text-[#307283]">What we do</p>
             <h2 className="mt-6 text-4xl font-medium leading-[1.08] tracking-[-0.04em] text-[#005166] sm:text-5xl">
-              Planning for life, work, family and what comes next.
+              Financial planning and wealth management
             </h2>
           </div>
           <Link

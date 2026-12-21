@@ -295,11 +295,96 @@
     transform: none !important;
     transition: none !important;
   }
+  .navigation-arrive,
+  .navigation-arrive *,
   .premium-action,
   .nav-link::after {
     transition: none !important;
   }
   .premium-action:hover {
     transform: none;
+  }
+}
+
+/* Keep the subject above the heading and blend the picture into the full-height hero. */
+@media (width < 64rem) {
+  .home-film {
+    bottom: min(17%, 10rem);
+  }
+  /* Reserve the notice area before hydration. Reclaim it without reflowing the film. */
+  .home-message {
+    --notice-space: calc(9.5rem + max(0.75rem, env(safe-area-inset-bottom)));
+    padding-bottom: var(--notice-space);
+  }
+  body:not(:has(.cookie-notice)) .home-message {
+    transform: translateY(calc(var(--notice-space) - 2.5rem));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .home-message { transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+  }
+  @media (height < 45rem) {
+    .home-facts {
+      margin-top: 1.125rem;
+      padding-top: 0.875rem;
+    }
+    .home-message p { margin-top: 0.625rem; }
+    .home-message a { margin-top: 1rem; }
+  }
+  @media (height < 40rem) and (width < 40rem) {
+    .home-hero { padding-top: 8rem; }
+    .home-film button { top: 5rem; }
+    .home-message p { font-size: 0.875rem; line-height: 1.45; }
+    .home-facts { margin-top: 0.875rem; padding-top: 0.625rem; }
+  }
+  .home-film img,
+  .home-film video {
+    object-position: 46% center;
+  }
+  .home-film-shade {
+    background:
+      linear-gradient(180deg, rgb(2 30 38 / 75%), transparent 11rem),
+      linear-gradient(0deg, #032a33 17%, transparent 34%);
+  }
+  .home-message::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -9rem 0 0;
+    background: linear-gradient(180deg, transparent, rgb(3 42 51 / 62%) 9rem, #032a33 calc(100% - 10rem));
+  }
+}
+
+@media (width >= 64rem) {
+  .home-film-shade {
+    background:
+      linear-gradient(180deg, rgb(2 30 38 / 82%), rgb(2 30 38 / 50%) 6rem, transparent 14rem),
+      linear-gradient(90deg, rgb(2 30 38 / 76%), rgb(2 30 38 / 55%) 39%, transparent 75%),
+      linear-gradient(0deg, rgb(2 30 38 / 80%), transparent 45%);
+  }
+}
+
+/* Keep the original alpha edges when rendering the white logo in WebKit. */
+.white-logo {
+  background: white;
+  mask: url("/imvelo-logo-transparent.png") center / contain no-repeat;
+}
+.white-logo img {
+  opacity: 0;
+}
+
+.home-facts {
+  container-type: inline-size;
+}
+@container (width < 17rem) {
+  .home-facts > div {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.625rem;
+    text-align: left;
+  }
+  .home-facts dd {
+    min-width: 5ch;
+    white-space: nowrap;
   }
 }

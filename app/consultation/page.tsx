@@ -9,7 +9,7 @@ export const metadata = metadataForPath("/consultation")
 
 export default function ConsultationPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen overflow-x-clip bg-background">
       <Navigation variant="overlay" />
       <main>
         <ConsultationHero />

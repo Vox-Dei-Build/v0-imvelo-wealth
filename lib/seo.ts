@@ -81,13 +81,15 @@ export function socialPreviewImages(alt: string) {
 
 const commonModifiedTime = "2026-08-31T00:00:00+02:00"
 
+export const homeDescription =
+  "Speak to an independent financial adviser in Johannesburg about your investments, retirement income and what you’d like to leave your family."
+
 export const pages: PageSeo[] = [
   {
     path: "/",
     slug: "home",
     title: "Imvelo Wealth Solutions | Financial Planning & Wealth Management in South Africa",
-    description:
-      "FSCA-licensed financial advisers helping South African families and business owners plan, protect, invest, and transfer wealth with clear, planning-led advice.",
+    description: homeDescription,
     keywords: [
       "Imvelo Wealth Solutions",
       "financial planning South Africa",
@@ -96,7 +98,7 @@ export const pages: PageSeo[] = [
       "Johannesburg wealth management",
       "generational wealth planning",
     ],
-    imageTitle: "Planning-led wealth advice",
+    imageTitle: "Imvelo Wealth Solutions",
     imageKicker: "Imvelo Wealth Solutions",
     imageDescription: "FSCA-licensed guidance for South African families and business owners.",
     priority: 1,
