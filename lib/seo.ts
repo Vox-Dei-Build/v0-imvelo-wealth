@@ -109,7 +109,7 @@ export const pages: PageSeo[] = [
     slug: "about",
     title: "About Imvelo Wealth Solutions | FSCA-Licensed Financial Advisers",
     description:
-      "Meet Imvelo Wealth Solutions, an FSCA-licensed South African advisory practice focused on financial planning, protection, investment strategy, and generational wealth.",
+      "Meet Siba Njoba and Palesa Tlholoe, the Certified Financial Planners who founded Imvelo Wealth Solutions in Johannesburg in 2018.",
     keywords: [
       "about Imvelo Wealth Solutions",
       "FSCA licensed financial advisers",
@@ -128,7 +128,7 @@ export const pages: PageSeo[] = [
     slug: "services",
     title: "Financial Planning Services in South Africa | Imvelo Wealth Solutions",
     description:
-      "Explore financial planning, estate planning, retirement benefit counselling, employee benefits, financial coaching, and business assurance services.",
+      "Explore financial planning, estate planning and retirement counselling for individuals, plus employee benefits, financial coaching and business assurance.",
     keywords: [
       "financial planning services South Africa",
       "estate planning services",
@@ -262,7 +262,7 @@ export const pages: PageSeo[] = [
     slug: "resources",
     title: "Financial Planning Resources | Imvelo Wealth Solutions",
     description:
-      "Read South African financial planning resources on retirement rules, estate duty, offshore allowances, Regulation 28, trusts, and emergency fund strategy.",
+      "Browse South African financial planning guides on the two-pot retirement system, estate duty, offshore investments, trusts and emergency savings.",
     keywords: [
       "financial planning resources South Africa",
       "retirement planning articles",
@@ -413,7 +413,7 @@ export const pages: PageSeo[] = [
     slug: "contact",
     title: "Contact Imvelo Wealth Solutions | Johannesburg Financial Advisers",
     description:
-      "Contact Imvelo Wealth Solutions in Johannesburg by phone, email, or WhatsApp for financial planning, wealth management, and advisory enquiries.",
+      "Call, email or WhatsApp Imvelo Wealth Solutions in Bryanston East, Johannesburg. Our office is open Monday to Friday from 09:00 to 17:00.",
     keywords: [
       "contact Imvelo Wealth Solutions",
       "Johannesburg financial adviser contact",
@@ -432,7 +432,7 @@ export const pages: PageSeo[] = [
     slug: "consultation",
     title: "Request a Consultation | Imvelo Wealth Solutions",
     description:
-      "Request a consultation with Imvelo Wealth Solutions to discuss financial planning, retirement, estate planning, business assurance, or employee benefits priorities.",
+      "Request a consultation with an Imvelo Wealth financial adviser. Choose a topic and a preferred time, then review and send your request in WhatsApp.",
     keywords: [
       "request financial consultation",
       "financial planning consultation South Africa",

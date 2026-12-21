@@ -90,7 +90,7 @@ export function CookieConsent() {
               </label>
             ))}
           </div>
-          <div className="grid grid-cols-2 gap-2 md:col-start-2 md:row-start-1">
+          <div className="cookie-actions grid grid-cols-2 gap-2 md:col-start-2 md:row-start-1">
             <Button variant="outline" className="h-auto min-h-11 whitespace-normal rounded-full px-2 sm:px-5" onClick={() => save({ analytics: false, marketing: false })}>
               Essential only
             </Button>

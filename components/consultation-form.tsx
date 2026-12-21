@@ -1,7 +1,7 @@
 "use client"
 
-import { useMemo, useState } from "react"
-import { ArrowLeft, ArrowRight, CalendarDays, Check, LockKeyhole } from "lucide-react"
+import { useMemo, useRef, useState } from "react"
+import { ArrowLeft, ArrowRight, CalendarDays, Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
@@ -32,19 +32,19 @@ const timeWindows = ["Morning · 09:00–12:00", "Afternoon · 12:00–17:00", "
 const stepCopy = [
   {
     title: "What would you like help with?",
-    description: "Choose a topic to start. You can review your request in WhatsApp before sending it.",
+    description: "Choose one topic. You’ll review and send your request in WhatsApp.",
   },
   {
-    title: "Where are you in life right now?",
-    description: "This helps the right adviser understand the season and decisions around your question.",
+    title: "Which best describes you?",
+    description: "Choose the option that fits your situation best.",
   },
   {
-    title: "What is on your mind?",
-    description: "Your first name is all we need. Add a note only if it would make the first reply more useful.",
+    title: "What’s your first name?",
+    description: "You can also add a question for your adviser.",
   },
   {
     title: "When would suit you best?",
-    description: "Choose a preferred date and time window. The team will confirm the appointment with you on WhatsApp.",
+    description: "Choose a time of day. You can add a date if you have one in mind.",
   },
 ]
 
@@ -58,22 +58,26 @@ function ChoiceGrid({
   onChange: (value: string) => void
 }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2" role="radiogroup">
+    <div className="grid gap-2 sm:grid-cols-2 sm:gap-3" role="radiogroup" aria-labelledby="request-question">
       {options.map((option) => {
         const selected = value === option
         return (
-          <button
+          <label
             key={option}
-            type="button"
-            role="radio"
-            aria-checked={selected}
-            onClick={() => onChange(option)}
-            className={`flex min-h-16 items-center justify-between rounded-2xl border px-5 py-4 text-left text-sm font-semibold leading-6 transition-all ${
+            className={`relative flex min-h-12 cursor-pointer items-center justify-between rounded-2xl border px-4 py-3 text-sm font-semibold leading-5 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary has-[:focus-visible]:ring-offset-2 sm:min-h-16 ${
               selected
                 ? "border-[#005166] bg-[#005166] text-white shadow-lg"
                 : "border-[#C8DDE1] bg-[#F7FAFB] text-[#455E65] hover:border-[#307283]/50 hover:bg-white"
             }`}
           >
+            <input
+              type="radio"
+              name="consultation-choice"
+              value={option}
+              checked={selected}
+              onChange={() => onChange(option)}
+              className="sr-only"
+            />
             <span>{option}</span>
             <span
               className={`ml-4 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
@@ -83,7 +87,7 @@ function ChoiceGrid({
             >
               {selected ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : null}
             </span>
-          </button>
+          </label>
         )
       })}
     </div>
@@ -92,12 +96,21 @@ function ChoiceGrid({
 
 export function ConsultationForm() {
   const [step, setStep] = useState(0)
+  const question = useRef<HTMLHeadingElement>(null)
   const [topic, setTopic] = useState("")
   const [lifeStage, setLifeStage] = useState("")
   const [name, setName] = useState("")
   const [note, setNote] = useState("")
   const [timeWindow, setTimeWindow] = useState("")
   const [preferredDate, setPreferredDate] = useState("")
+
+  function goToStep(next: number) {
+    setStep(next)
+    requestAnimationFrame(() => {
+      question.current?.focus({ preventScroll: true })
+      question.current?.closest("section")?.scrollIntoView({ block: "start" })
+    })
+  }
 
   const minimumDate = useMemo(() => {
     const today = new Date()
@@ -126,22 +139,16 @@ export function ConsultationForm() {
   const current = stepCopy[step]
 
   return (
-    <section id="request" tabIndex={-1} className="scroll-mt-24 overflow-hidden rounded-[2rem] sm:scroll-mt-36 bg-white shadow-[0_24px_80px_rgba(0,81,102,0.13)] ring-1 ring-[#CFDFE2]" data-aos="fade-right">
+    <section id="request" tabIndex={-1} className="min-w-0 scroll-mt-24 overflow-hidden [overflow-wrap:anywhere] rounded-[2rem] sm:scroll-mt-36 bg-white shadow-[0_24px_80px_rgba(0,81,102,0.13)] ring-1 ring-[#CFDFE2]">
       <div className="h-1.5 bg-[#D9E7EA]" aria-hidden="true">
         <div className="h-full bg-[#36859A] transition-all duration-500" style={{ width: `${progress}%` }} />
       </div>
 
       <div className="p-5 sm:p-8 lg:p-10">
-        <div className="flex items-center justify-between">
-          <p className="section-kicker text-[#307283]">Step {step + 1} of {stepCopy.length}</p>
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#536A70]">
-            <LockKeyhole className="h-3.5 w-3.5" aria-hidden="true" />
-            Private until you send
-          </div>
-        </div>
+        <p className="section-kicker text-[#307283]">Step {step + 1} of {stepCopy.length}</p>
 
         <div key={`step-copy-${step}`} className="form-step-enter mt-5">
-          <h2 className="mt-3 text-3xl font-medium leading-[1.15] tracking-[-0.035em] text-[#005166] sm:text-4xl">{current.title}</h2>
+          <h2 ref={question} id="request-question" tabIndex={-1} className="mt-3 text-3xl font-medium leading-[1.15] tracking-[-0.035em] text-[#005166] sm:text-4xl">{current.title}</h2>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-[#536A70]">{current.description}</p>
         </div>
 
@@ -194,8 +201,7 @@ export function ConsultationForm() {
                 <div className="flex gap-4 rounded-2xl bg-[#EAF4F6] p-5 text-sm leading-7 text-[#455E65]">
                   <CalendarDays className="mt-1 h-5 w-5 shrink-0 text-[#307283]" aria-hidden="true" />
                   <p>
-                    <span className="font-bold text-[#005166]">Your appointment request is ready.</span> WhatsApp will
-                    open with it filled in. The time is only confirmed once the team replies.
+                    Review the message and send it in WhatsApp. Your appointment is confirmed when we agree on a time.
                   </p>
                 </div>
               ) : null}
@@ -203,24 +209,25 @@ export function ConsultationForm() {
           ) : null}
         </div>
 
-        <div className="mt-6 flex flex-col-reverse gap-3 border-t border-[#D3E3E6] pt-7 sm:flex-row sm:items-center sm:justify-between">
-          <Button
-            type="button"
-            variant="ghost"
-            onClick={() => setStep((currentStep) => Math.max(0, currentStep - 1))}
-            disabled={step === 0}
-            className="rounded-full px-5 text-[#455E65]"
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back
-          </Button>
+        <div className="mt-5 flex flex-col-reverse gap-3 border-t border-[#D3E3E6] pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          {step > 0 && (
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => goToStep(step - 1)}
+              className="min-h-11 rounded-full px-5 text-[#455E65]"
+            >
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Back
+            </Button>
+          )}
 
           {step < stepCopy.length - 1 ? (
             <Button
               type="button"
-              onClick={() => setStep((currentStep) => Math.min(stepCopy.length - 1, currentStep + 1))}
+              onClick={() => goToStep(step + 1)}
               disabled={!canContinue}
-              className="h-12 rounded-full px-7 font-bold"
+              className="h-auto min-h-12 max-w-full whitespace-normal rounded-full px-7 font-bold sm:ml-auto"
             >
               Continue
               <ArrowRight className="ml-2 h-4 w-4" />
@@ -229,17 +236,17 @@ export function ConsultationForm() {
             <Button
               asChild={canContinue}
               disabled={!canContinue}
-              className="h-12 w-full rounded-full bg-[#25D366] px-7 font-bold text-[#073844] hover:bg-[#20bd5b] sm:w-auto"
+              className="h-auto min-h-12 w-full max-w-full whitespace-normal rounded-full bg-[#25D366] px-4 font-bold text-[#073844] hover:bg-[#20bd5b] sm:w-auto"
             >
               {canContinue ? (
                 <a href={waLink(message)} target="_blank" rel="noopener noreferrer">
                   <WhatsAppIcon className="mr-2 h-5 w-5" />
-                  Request on WhatsApp
+                  Review in WhatsApp
                 </a>
               ) : (
-                <span>
+                <span className="flex items-center">
                   <WhatsAppIcon className="mr-2 h-5 w-5" />
-                  Request on WhatsApp
+                  Review in WhatsApp
                 </span>
               )}
             </Button>

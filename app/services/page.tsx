@@ -2,21 +2,21 @@ import { Navigation } from "@/components/navigation"
 import { Footer } from "@/components/footer"
 import { ServicesHero } from "@/components/services-hero"
 import { ServicesGrid } from "@/components/services-grid"
-import { FeeComparisonTable } from "@/components/fee-comparison-table"
-import { ServicesCTA } from "@/components/services-cta"
+import { ProcessSection } from "@/components/process-section"
+import { CTASection } from "@/components/cta-section"
 import { metadataForPath } from "@/lib/seo"
 
 export const metadata = metadataForPath("/services")
 
 export default function ServicesPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen overflow-x-clip bg-background">
       <Navigation variant="overlay" />
       <main>
         <ServicesHero />
         <ServicesGrid />
-        <FeeComparisonTable />
-        <ServicesCTA />
+        <ProcessSection />
+        <CTASection />
       </main>
       <Footer />
     </div>

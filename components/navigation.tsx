@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { WhatsAppIcon } from "@/components/whatsapp-icon"
 import { waLink } from "@/lib/whatsapp"
@@ -16,7 +17,6 @@ const navigation = [
 ]
 
 interface NavigationProps {
-  home?: boolean
   /**
    * "overlay" floats transparently over a dark video hero and turns solid on
    * scroll. "solid" is the regular in-flow header for pages without a hero.
@@ -24,7 +24,8 @@ interface NavigationProps {
   variant?: "overlay" | "solid"
 }
 
-export function Navigation({ variant = "solid", home = false }: NavigationProps) {
+export function Navigation({ variant = "solid" }: NavigationProps) {
+  const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const menu = useRef<HTMLDialogElement>(null)
   const menuTrigger = useRef<HTMLButtonElement>(null)
@@ -62,9 +63,6 @@ export function Navigation({ variant = "solid", home = false }: NavigationProps)
   const chatAction = transparent
     ? "h-11 rounded-full border border-white/60 bg-[#032A33]/40 px-5 font-semibold text-white hover:bg-[#032A33]/65"
     : "h-11 rounded-full border border-primary/40 bg-transparent px-5 font-semibold text-primary hover:bg-muted"
-  const consultationAction = transparent
-    ? "premium-action h-11 rounded-full bg-white px-6 text-sm font-bold text-[#005166] hover:bg-[#EAF4F6]"
-    : "premium-action h-11 rounded-full px-6 text-sm font-bold"
 
   const headerClass = transparent
     ? "fixed inset-x-0 top-0 z-50 w-full border-b border-white/10 bg-transparent transition-colors duration-300"
@@ -114,6 +112,7 @@ export function Navigation({ variant = "solid", home = false }: NavigationProps)
               <Link
                 key={item.name}
                 href={item.href}
+                aria-current={pathname === item.href ? "page" : undefined}
                 className={
                   transparent
                     ? "nav-link text-sm font-semibold leading-6 text-white/95 transition-colors hover:text-white"
@@ -125,17 +124,10 @@ export function Navigation({ variant = "solid", home = false }: NavigationProps)
             ))}
           </div>
           <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-            <Button
-              asChild
-              className={home ? chatAction : consultationAction}
-            >
-              {home ? (
-                <a href={waLink()} target="_blank" rel="noreferrer">
-                  <WhatsAppIcon className="size-4" /> Chat on WhatsApp
-                </a>
-              ) : (
-                <Link href="/consultation">Start a conversation</Link>
-              )}
+            <Button asChild className={chatAction}>
+              <a href={waLink()} target="_blank" rel="noreferrer">
+                <WhatsAppIcon className="size-4" /> Chat on WhatsApp
+              </a>
             </Button>
           </div>
         </nav>
@@ -177,12 +169,13 @@ export function Navigation({ variant = "solid", home = false }: NavigationProps)
             </div>
 
             <div className="flex flex-1 flex-col justify-between pt-10">
-              <div className="space-y-1">
+              <div className="space-y-1 [overflow-wrap:anywhere]">
                 {navigation.map((item, index) => (
                   <Link
                     key={item.name}
                     href={item.href}
-                    className="mobile-menu-item-arrive block border-b border-white/15 py-5 text-3xl font-medium leading-tight tracking-[-0.03em] text-white transition-colors hover:text-[#8FD3DD]"
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className="mobile-menu-item-arrive block aria-[current=page]:text-[#8FD3DD] border-b border-white/15 py-5 text-3xl font-medium leading-tight tracking-[-0.03em] text-white transition-colors hover:text-[#8FD3DD]"
                     style={{ animationDelay: `${80 + index * 55}ms` }}
                     onClick={() => setMobileMenuOpen(false)}
                   >
@@ -193,15 +186,13 @@ export function Navigation({ variant = "solid", home = false }: NavigationProps)
 
               <div className="mobile-menu-item-arrive pt-10" style={{ animationDelay: "320ms" }}>
                 <Button asChild size="lg" className="h-auto min-h-12 w-full whitespace-normal rounded-full bg-white text-center font-bold text-[#005166] hover:bg-[#EAF4F6]">
-                  <Link href={home ? "/consultation#request" : "/consultation"} onClick={() => setMobileMenuOpen(false)}>
-                    {home ? "Request a consultation" : "Start a conversation"}
+                  <Link href="/consultation#request" onClick={() => setMobileMenuOpen(false)}>
+                    Request a consultation
                   </Link>
                 </Button>
-                {home && (
-                  <a href={waLink()} target="_blank" rel="noreferrer" className="mt-3 flex min-h-11 items-center justify-center gap-2 text-sm font-semibold">
-                    <WhatsAppIcon className="size-4" /> Chat on WhatsApp
-                  </a>
-                )}
+                <a href={waLink()} target="_blank" rel="noreferrer" className="mt-3 flex min-h-11 items-center justify-center gap-2 text-sm font-semibold">
+                  <WhatsAppIcon className="size-4" /> Chat on WhatsApp
+                </a>
               </div>
             </div>
           </div>

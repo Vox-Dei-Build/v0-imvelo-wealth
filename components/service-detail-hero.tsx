@@ -28,10 +28,10 @@ export function ServiceDetailHero({ service }: ServiceDetailHeroProps) {
           <p className="mt-6 text-lg leading-8 text-muted-foreground">{service.description}</p>
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button size="lg" asChild className="premium-action rounded-full">
-              <Link href="/consultation">Start the WhatsApp flow</Link>
+              <Link href="/consultation#request">Request a consultation</Link>
             </Button>
             <Button variant="outline" size="lg" asChild className="premium-action rounded-full">
-              <Link href="/contact">Ask Questions</Link>
+              <Link href="/contact">Contact us</Link>
             </Button>
           </div>
         </div>

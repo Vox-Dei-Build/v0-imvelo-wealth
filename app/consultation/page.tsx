@@ -13,9 +13,9 @@ export default function ConsultationPage() {
       <Navigation variant="overlay" />
       <main>
         <ConsultationHero />
-        <div className="bg-[#EAF4F6] py-24 sm:py-32">
+        <div className="bg-[#EAF4F6] py-12 sm:py-16">
           <div className="mx-auto max-w-[90rem] px-6 sm:px-8 lg:px-12">
-            <div className="grid items-start gap-14 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20">
+            <div className="grid items-start gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-12">
               <ConsultationForm />
               <ConsultationProcess />
             </div>

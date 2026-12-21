@@ -153,16 +153,6 @@
   }
 }
 
-@keyframes hero-film-drift {
-  0%,
-  100% {
-    transform: scale(1.015);
-  }
-  50% {
-    transform: scale(1.045);
-  }
-}
-
 @keyframes navigation-arrive {
   from {
     opacity: 0;
@@ -221,9 +211,6 @@
   .animate-partner-marquee {
     animation: partner-marquee 32s linear infinite;
   }
-  .hero-film {
-    animation: hero-film-drift 18s ease-in-out infinite;
-  }
   .navigation-arrive {
     animation: navigation-arrive 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -266,6 +253,7 @@
     transform-origin: right;
     transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .nav-link[aria-current="page"]::after,
   .nav-link:hover::after,
   .nav-link:focus-visible::after {
     transform: scaleX(1);
@@ -282,7 +270,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .animate-partner-marquee,
-  .hero-film,
   .navigation-arrive,
   .soft-pulse,
   .form-step-enter,
@@ -308,44 +295,44 @@
 
 /* Keep the subject above the heading and blend the picture into the full-height hero. */
 @media (width < 64rem) {
-  .home-film {
+  .hero-media {
     bottom: min(17%, 10rem);
   }
   /* Reserve the notice area before hydration. Reclaim it without reflowing the film. */
-  .home-message {
+  .hero-message {
     --notice-space: calc(9.5rem + max(0.75rem, env(safe-area-inset-bottom)));
     padding-bottom: var(--notice-space);
   }
-  body:not(:has(.cookie-notice)) .home-message {
+  body:not(:has(.cookie-notice)) .hero-message {
     transform: translateY(calc(var(--notice-space) - 2.5rem));
   }
   @media (prefers-reduced-motion: no-preference) {
-    .home-message { transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .hero-message { transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
   }
   @media (height < 45rem) {
-    .home-facts {
+    .hero-facts {
       margin-top: 1.125rem;
       padding-top: 0.875rem;
     }
-    .home-message p { margin-top: 0.625rem; }
-    .home-message a { margin-top: 1rem; }
+    .hero-message p { margin-top: 0.625rem; }
+    .hero-message a { margin-top: 1rem; }
   }
   @media (height < 40rem) and (width < 40rem) {
-    .home-hero { padding-top: 8rem; }
-    .home-film button { top: 5rem; }
-    .home-message p { font-size: 0.875rem; line-height: 1.45; }
-    .home-facts { margin-top: 0.875rem; padding-top: 0.625rem; }
+    .site-hero { padding-top: 8rem; }
+    .hero-media button { top: 5rem; }
+    .hero-message p { font-size: 0.875rem; line-height: 1.45; }
+    .hero-facts { margin-top: 0.875rem; padding-top: 0.625rem; }
   }
-  .home-film img,
-  .home-film video {
+  .hero-media img,
+  .hero-media video {
     object-position: 46% center;
   }
-  .home-film-shade {
+  .hero-media-shade {
     background:
       linear-gradient(180deg, rgb(2 30 38 / 75%), transparent 11rem),
       linear-gradient(0deg, #032a33 17%, transparent 34%);
   }
-  .home-message::before {
+  .hero-message::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -355,7 +342,7 @@
 }
 
 @media (width >= 64rem) {
-  .home-film-shade {
+  .hero-media-shade {
     background:
       linear-gradient(180deg, rgb(2 30 38 / 82%), rgb(2 30 38 / 50%) 6rem, transparent 14rem),
       linear-gradient(90deg, rgb(2 30 38 / 76%), rgb(2 30 38 / 55%) 39%, transparent 75%),
@@ -372,19 +359,41 @@
   opacity: 0;
 }
 
-.home-facts {
+.hero-facts {
   container-type: inline-size;
 }
 @container (width < 17rem) {
-  .home-facts > div {
+  .hero-facts > div {
     grid-column: 1 / -1;
     flex-direction: row;
     align-items: baseline;
     gap: 0.625rem;
     text-align: left;
   }
-  .home-facts dd {
+  .hero-facts dd {
     min-width: 5ch;
-    white-space: nowrap;
+  }
+}
+
+/* Keep section links clear of the fixed navigation at both header heights. */
+.hero-target {
+  scroll-margin-top: calc(4.5rem + 1px);
+}
+@media (width >= 40rem) {
+  .hero-target { scroll-margin-top: 7.25rem; }
+}
+
+/* Let enlarged text wrap without splitting the choice labels. */
+.cookie-notice > div {
+  container-type: inline-size;
+}
+@container (width < 13rem) {
+  .cookie-actions {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .cookie-actions button {
+    min-height: max(44px, 1.75rem);
+    padding: 0.125rem 0.25rem;
   }
 }

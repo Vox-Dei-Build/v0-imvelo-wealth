@@ -552,12 +552,11 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
               Want advice specific to your situation?
             </h2>
             <p className="text-muted-foreground mb-6 max-w-xl mx-auto">
-              General principles are a starting point. A licensed, fee-transparent adviser can model how these rules and
-              structures apply to your specific assets, goals, and tax position.
+              Talk to an adviser about how this applies to your finances.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Button size="lg" asChild>
-                <Link href="/consultation">Talk it through on WhatsApp</Link>
+                <Link href="/consultation#request">Request a consultation</Link>
               </Button>
               <Button variant="outline" size="lg" asChild>
                 <Link href="/resources">

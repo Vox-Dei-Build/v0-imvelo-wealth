@@ -15,7 +15,7 @@ export const metadata = metadataForPath("/")
 export default function HomePage() {
   return (
     <div className="min-h-screen overflow-x-clip bg-background">
-      <Navigation variant="overlay" home />
+      <Navigation variant="overlay" />
       <main>
         <HeroSection />
         {/* <BrandStoryBlock /> */}
